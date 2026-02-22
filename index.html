@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RhythmCloud 🎵</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating music flash cards background -->
+  <div class="bg-cards" id="bgCards"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🎵</span>
+      <span class="logo-text">RhythmCloud</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" onclick="showSection('home')">Home</button>
+      <button class="nav-btn" onclick="showSection('songs')">Songs</button>
+      <button class="nav-btn" onclick="showSection('favorites')">Favorites</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1 class="hero-title">Your Music,<br><span class="gradient-text">Your Cloud</span></h1>
+      <p class="hero-sub">Stream handpicked hits and legendary classics, anytime, anywhere.</p>
+      <button class="cta-btn" onclick="showSection('songs')">▶ Start Listening</button>
+    </div>
+  </section>
+
+  <!-- Songs Section -->
+  <section class="section" id="songs" style="display:none;">
+    <h2 class="section-title">🎶 Music Library</h2>
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search songs or artists..." onkeyup="filterSongs()" />
+    </div>
+    <div class="songs-grid" id="songsGrid"></div>
+  </section>
+
+  <!-- Favorites Section -->
+  <section class="section" id="favorites" style="display:none;">
+    <h2 class="section-title">❤️ My Favorites</h2>
+    <div class="songs-grid" id="favGrid"></div>
+    <p class="empty-msg" id="favEmpty" style="display:none;">No favorites yet. Heart a song to save it here!</p>
+  </section>
+
+  <!-- Now Playing Bar -->
+  <div class="now-playing" id="nowPlaying" style="display:none;">
+    <div class="np-info">
+      <div class="np-cover" id="npCover">🎵</div>
+      <div>
+        <div class="np-title" id="npTitle">—</div>
+        <div class="np-artist" id="npArtist">—</div>
+      </div>
+    </div>
+    <div class="np-controls">
+      <button class="ctrl-btn" onclick="prevSong()">⏮</button>
+      <button class="ctrl-btn play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+      <button class="ctrl-btn" onclick="nextSong()">⏭</button>
+    </div>
+    <div class="np-progress">
+      <span id="currentTime">0:00</span>
+      <div class="progress-bar" onclick="seek(event)">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span id="totalTime">0:00</span>
+    </div>
+    <div class="np-volume">
+      🔊 <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8" oninput="setVolume(this.value)"/>
+    </div>
+    <button class="fav-toggle" id="npFavBtn" onclick="toggleFavFromPlayer()">🤍</button>
+  </div>
+
+  <!-- Play Count Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="modalTitle"></h3>
+      <p id="modalStats"></p>
+      <button class="cta-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <audio id="audioPlayer"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
